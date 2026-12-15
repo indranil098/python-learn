@@ -34,6 +34,7 @@
   },
   "scripts": {
     "dev": "next dev",
+    "predev": "npm run content:index",
     "build": "next build",
     "start": "node scripts/preview.mjs",
     "preview": "node scripts/preview.mjs",
@@ -41,17 +42,18 @@
     "typecheck": "next typegen && tsc --noEmit",
     "typegen": "next typegen",
     "content:validate": "tsx scripts/content/validate.ts",
+    "content:check": "tsx scripts/content/check-python.ts",
     "content:index": "tsx scripts/content/index.ts",
     "content:import": "node scripts/import/exercism.mjs",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
-    "prebuild": "npm run content:validate && npm run content:index",
+    "prebuild": "npm run content:validate && npm run content:check && npm run content:index",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "npm run typegen && npm run content:validate && npm run format:check && npm run lint && npm run typecheck && npm run test"
+    "check": "npm run typegen && npm run content:validate && npm run content:check && npm run format:check && npm run lint && npm run typecheck && npm run test"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.1.0",

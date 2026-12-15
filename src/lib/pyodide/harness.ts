@@ -182,6 +182,11 @@ def _ink_run_tests(source, tests_source):
         previous = sys.modules.get(module_name)
         sys.modules[module_name] = solution_module
 
+        # Tests call the learner's names directly, so they share the solution
+        # namespace; importing the module still works via sys.modules.
+        tests_module.__dict__.update(solution_module.__dict__)
+        tests_module.__dict__["__name__"] = "ink_tests"
+
         try:
             _ink_execute(tests_source, "tests.py", tests_module.__dict__)
         except BaseException:

@@ -1,0 +1,36 @@
+---
+title: "Transactions"
+track: web
+order: 5
+summary: "Apply a batch of writes atomically, rolling back the whole batch on failure."
+xp: 25
+difficulty: medium
+functionName: "apply_transaction"
+sources:
+  - title: "Python documentation — sqlite3 transactions"
+    author: "Python Software Foundation"
+    url: "https://docs.python.org/3/library/sqlite3.html#sqlite3-controlling-transactions"
+    license: "PSF License"
+    licenseUrl: "https://docs.python.org/3/license.html"
+  - title: "PostgreSQL documentation — Transactions"
+    author: "PostgreSQL Global Development Group"
+    url: "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+    license: "PostgreSQL License"
+    licenseUrl: "https://www.postgresql.org/about/licence/"
+---
+
+A transaction is all or nothing: if one write fails, every write in the batch is
+discarded.
+
+Implement `apply_transaction(state, operations)`. `state` is a mapping and
+`operations` is a list of `(key, value)` pairs, applied in order.
+
+- Return a new dictionary containing the old keys plus every change.
+- Never mutate `state`.
+- A value of `None` means the write failed. Raise `ValueError` and leave `state`
+  untouched; earlier operations in the batch must not survive.
+
+```python
+apply_transaction({"visits": 1}, [("visits", 2), ("signups", 0)])
+# {"visits": 2, "signups": 0}
+```

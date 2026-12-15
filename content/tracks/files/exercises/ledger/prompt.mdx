@@ -2,7 +2,7 @@
 title: "Ledger"
 track: files
 order: 2
-summary: "The ledger exercise is a refactoring exercise. There is code that prints a nicely formatted ledger, given a locale (American or Dutch) and a currency (US dollar or eur…"
+summary: "Render a ledger as a fixed-width table for two currencies and two locales."
 xp: 25
 difficulty: medium
 functionName: "format_entries"
@@ -14,7 +14,17 @@ sources:
     licenseUrl: "https://opensource.org/license/mit"
 ---
 
-The ledger exercise is a refactoring exercise. There is code that prints a nicely formatted ledger, given a locale (American or Dutch) and a currency (US dollar or eur…
+Implement two functions. `create_entry(date, description, change)` returns one entry,
+with `date` parsed into a `datetime` and `change` kept in cents. `format_entries(currency,
+locale, entries)` returns the whole ledger as a fixed-width table.
+
+- Currencies are `USD` and `EUR`; locales are `en_US` and `nl_NL`.
+- Sort by date, then by change, then by description.
+- Dates are `MM/DD/YYYY` in `en_US` and `DD-MM-YYYY` in `nl_NL`.
+- The description column is 25 characters wide and truncates with `...`.
+- The amount column is 13 characters wide and right-aligned: `($10.00)` in `en_US`,
+  `$ 1.234,56` in `nl_NL`.
+- Return the header row, then one newline per entry. Sorting consumes the list.
 
 <Callout kind="note" title="Adapted from Exercism">
   This exercise was adapted from the Exercism Python track, released under the

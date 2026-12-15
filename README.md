@@ -11,7 +11,7 @@
 [![Python](https://img.shields.io/badge/Python-3.14%20in%20the%20browser-0a0a0a?style=flat-square)](https://pyodide.org)
 [![Live demo](https://img.shields.io/badge/live-demo-0a0a0a?style=flat-square)](https://ink-python.vercel.app)
 
-Eleven tracks. Ninety-two lessons. Seventy-six exercises. Every code sample runs
+Eleven tracks. Ninety-two lessons. Eighty-four exercises. Every code sample runs
 with a real CPython runtime—no install, no account, no backend.
 
 </div>
@@ -42,7 +42,7 @@ an IDE.
 
 ```bash
 git clone https://github.com/indranil098/python-learn.git
-cd ink-python
+cd python-learn
 npm install
 npm run dev
 ```
@@ -63,6 +63,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run lint`             | ESLint with the Next.js and TypeScript configs.          |
 | `npm run format`           | Format the repository with Prettier.                     |
 | `npm run content:validate` | Validate every lesson and exercise frontmatter.          |
+| `npm run content:check`    | Run every exercise test suite against its starter.       |
 | `npm run content:index`    | Generate `public/content-index.json`.                    |
 
 ## How it works
@@ -70,7 +71,7 @@ Open [http://localhost:3000](http://localhost:3000).
 ```text
 content/tracks/<track>/lessons/*.mdx        lesson text, objectives, citations
 content/tracks/<track>/exercises/<slug>/    prompt.mdx · starter.py · tests.py
-scripts/content/                            validate, index, renumber, audit
+scripts/content/                            validate, check, index, renumber, audit
 scripts/import/                             Exercism converter and promotion
 src/app/                                    routes, all prerendered
 src/components/                             design system, editor, console
@@ -91,7 +92,9 @@ npm run build    # validate content, index it, prerender every page
 ```
 
 A missing citation, a duplicate exercise order, a starter file that does not
-define its declared function, or a lesson without sources fails the build.
+define its declared function, or an exercise suite that raises on import fails
+the build. Every exercise suite is also executed against its starter, so a
+pre-solved or broken exercise cannot ship.
 
 CI runs the same gates on every push and pull request.
 

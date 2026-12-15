@@ -1,0 +1,32 @@
+---
+title: "Rate Limit"
+track: web
+order: 7
+summary: "Count recent requests in a sliding window and decide whether to allow the next one."
+xp: 25
+difficulty: medium
+functionName: "allow_request"
+sources:
+  - title: "RFC 6585 — Additional HTTP Status Codes"
+    author: "IETF"
+    url: "https://www.rfc-editor.org/rfc/rfc6585.html"
+    license: "IETF Trust Legal Provisions"
+    licenseUrl: "https://www.rfc-editor.org/copyright/"
+  - title: "MDN Web Docs — 429 Too Many Requests"
+    author: "MDN contributors"
+    url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429"
+    license: "CC BY-SA 2.5"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.5/"
+---
+
+A sliding window limiter allows at most `limit` requests in the last `window`
+seconds, whatever the clock says.
+
+Implement `allow_request(timestamps, limit, window, now)`.
+
+- `timestamps` are the request times already recorded, in seconds.
+- Count only requests strictly newer than `now - window`, and never in the future.
+- Return `True` when the count is below `limit`, otherwise `False`.
+- Do not change the list; the caller records the request.
+
+All times are numbers on the same clock.

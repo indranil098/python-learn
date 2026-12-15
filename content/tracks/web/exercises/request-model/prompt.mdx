@@ -1,0 +1,34 @@
+---
+title: "Request Model"
+track: web
+order: 2
+summary: "Validate an incoming JSON payload and report every problem at once."
+xp: 25
+difficulty: easy
+functionName: "validate_user"
+sources:
+  - title: "RFC 9110 — HTTP Semantics"
+    author: "IETF"
+    url: "https://www.rfc-editor.org/rfc/rfc9110.html"
+    license: "IETF Trust Legal Provisions"
+    licenseUrl: "https://www.rfc-editor.org/copyright/"
+  - title: "OWASP Cheat Sheet Series — Input Validation"
+    author: "OWASP Foundation"
+    url: "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+    license: "CC BY-SA 4.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+---
+
+A request model rejects bad input before the handler runs. Returning every error
+at once lets a client fix the whole payload in one round trip.
+
+Implement `validate_user(payload)`, returning a list of error messages in this
+field order: `name`, `email`, `age`. An empty list means the payload is valid.
+
+- `name` must be a non-empty string; otherwise `"name is required"`.
+- `email` must be a string containing `@` and a `.` after it; otherwise
+  `"email is invalid"`.
+- `age` must be an integer from 13 to 120 inclusive; otherwise
+  `"age must be an integer between 13 and 120"`. Booleans are not integers.
+
+Unknown keys are ignored.

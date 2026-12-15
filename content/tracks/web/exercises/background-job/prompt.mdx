@@ -1,0 +1,34 @@
+---
+title: "Background Jobs"
+track: web
+order: 8
+summary: "Run a job, retry failures up to a limit, and report what happened."
+xp: 25
+difficulty: medium
+functionName: "run_with_retries"
+sources:
+  - title: "Python documentation — Exceptions"
+    author: "Python Software Foundation"
+    url: "https://docs.python.org/3/tutorial/errors.html"
+    license: "PSF License"
+    licenseUrl: "https://docs.python.org/3/license.html"
+  - title: "Celery documentation — Tasks"
+    author: "Celery project"
+    url: "https://docs.celeryq.dev/en/stable/userguide/tasks.html"
+    license: "BSD-3-Clause"
+    licenseUrl: "https://github.com/celery/celery/blob/main/LICENSE"
+---
+
+Background work fails in ways a request handler never sees, so it has to retry
+and report its own outcome.
+
+Implement `run_with_retries(action, attempts)`. `action` is a zero-argument
+callable; `attempts` is the maximum number of calls, at least one.
+
+- Call `action()` and return `(True, value, tries)` on success.
+- If it raises, try again, up to `attempts` calls in total.
+- When every call fails, return `(False, last_error, tries)`.
+- `attempts` below one raises `ValueError`.
+
+`tries` is the number of calls actually made. Only catch exceptions, not
+`BaseException`.

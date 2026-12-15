@@ -4,6 +4,7 @@ import { codeToHtml } from "shiki";
 import { CopyButton } from "@/components/python/copy-button";
 import { RunButton } from "@/components/python/run-button";
 import { inkTheme } from "@/lib/mdx/theme";
+import { unavailableModule } from "@/lib/pyodide/runnable";
 
 type Extracted = { code: string; language: string };
 
@@ -60,6 +61,7 @@ export async function CodeBlock({ children }: { children?: ReactNode }) {
   });
 
   const runnable = language === "python" || language === "py";
+  const blocked = runnable ? unavailableModule(code) : null;
 
   return (
     <div className="code-frame" data-language={language} data-code={code}>
@@ -68,7 +70,15 @@ export async function CodeBlock({ children }: { children?: ReactNode }) {
           {runnable ? "python" : language}
         </span>
         <span className="flex items-center gap-2">
-          {runnable ? <RunButton code={code} /> : null}
+          {runnable && blocked === null ? <RunButton code={code} /> : null}
+          {blocked === null ? null : (
+            <span
+              title={`${blocked} is not available in the browser runtime`}
+              className="font-mono text-[0.625rem] tracking-[0.14em] text-ink-40 uppercase"
+            >
+              needs local python
+            </span>
+          )}
           <CopyButton text={code} />
         </span>
       </div>

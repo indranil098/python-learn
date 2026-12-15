@@ -2,7 +2,7 @@
 title: "Markdown"
 track: files
 order: 3
-summary: "The markdown exercise is a refactoring exercise. There is code that parses a given string with [Markdown syntax][markdown] and returns the associated HTML for that str…"
+summary: "Convert a small subset of Markdown into an HTML string."
 xp: 25
 difficulty: medium
 functionName: "parse"
@@ -14,7 +14,17 @@ sources:
     licenseUrl: "https://opensource.org/license/mit"
 ---
 
-The markdown exercise is a refactoring exercise. There is code that parses a given string with [Markdown syntax][markdown] and returns the associated HTML for that str…
+Implement `parse(markdown)`, which turns a string of simple Markdown into HTML.
+
+- A line starting with one to six `#` characters becomes `h1`–`h6`. Seven or more
+  stay a paragraph.
+- Lines starting with `* ` form a single unordered list, closed when the list ends.
+- `__text__` becomes `<strong>text</strong>`; `_text_` becomes `<em>text</em>`.
+- Every other line is wrapped in `<p>`.
+- Headers and list items are never wrapped in a paragraph, and `#` or `*` inside
+  text is left alone.
+
+The input uses single newlines, never blank lines.
 
 <Callout kind="note" title="Adapted from Exercism">
   This exercise was adapted from the Exercism Python track, released under the

@@ -16,6 +16,8 @@ Please read the [Code of Conduct](CODE_OF_CONDUCT.md) first.
 Requirements:
 
 - Node.js 20.9 or newer (Node.js 24 is used in CI).
+- Python 3 (used to execute exercise suites; `py` on Windows, `python3` elsewhere).
+  Set `INK_PYTHON` to point at a different interpreter.
 - npm with the committed lockfile.
 
 ```bash
@@ -32,8 +34,8 @@ npm run check
 npm run build
 ```
 
-`npm run check` covers type generation, content validation, formatting, lint,
-type checking and tests. `npm run build` must also succeed because every route
+`npm run check` covers type generation, content validation, exercise suites,
+formatting, lint, type checking and tests. `npm run build` must also succeed because every route
 is prerendered.
 
 ## Content guidelines

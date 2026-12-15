@@ -21,7 +21,8 @@ Status legend: **Done** · **Ready** · **In progress** · **Planned**
 
 ## 2. Curriculum
 
-95 lessons, 150 exercises, 5,800 XP across eleven ordered tracks.
+Planned: 95 lessons, 150 exercises, 5,800 XP across eleven ordered tracks. The
+per-track numbers below are the target shape; §6 reports what is published today.
 
 ### Track 1 — Foundations · 10 lessons · 18 exercises · 650 XP · **Published**
 
@@ -161,6 +162,7 @@ accounts are switched on.
 content/tracks/<track>/lessons/*.mdx      lesson text + citations (hardcoded)
 content/tracks/<track>/exercises/<slug>/ prompt.mdx · starter.py · tests.py
 scripts/content/validate.ts              Zod validation, build gate
+scripts/content/check-python.ts          runs every exercise suite
 scripts/content/index.ts                 emits public/content-index.json
 src/lib/content/read.ts                   filesystem reader (scripts + server)
 src/lib/content/load.ts                   cached server-only reader (RSC)
@@ -200,6 +202,11 @@ Non-commercial, free forever. Every lesson cites the works it used.
 | CS50's Introduction to Programming with Python | CC BY-NC-SA 4.0              |
 | SciPy Lecture Notes                            | CC BY 4.0                    |
 | PyPA Packaging Tutorial                        | PSF-style permissive         |
+| HTTP RFCs (9110, 3986, 6585, 6750)             | IETF Trust                   |
+| MDN Web Docs                                   | CC BY-SA 2.5                 |
+| OWASP Cheat Sheet Series                       | CC BY-SA 4.0                 |
+| PostgreSQL Documentation                       | PostgreSQL License           |
+| Celery Documentation                           | BSD-3-Clause                 |
 | Pyodide                                        | MPL-2.0 (runtime)            |
 
 Policy: keep copyright notices for permissive work; adapt CC work only under its exact
@@ -224,7 +231,7 @@ license with attribution; respect non-commercial terms in full; never monetise.
 | 10a   | Deploy static site to Vercel, connect GitHub auto-deploy                  | **Done**    |
 | 10b   | Connect Neon, enable accounts, server-verified XP                         | **Planned** |
 
-Published today: **11 tracks, 92 lessons, 76 exercises, 28,345 words, 195 static pages.**
+Published today: **11 tracks, 92 lessons, 84 exercises, 28,345 words, 203 static pages.**
 
 | Track                          | Lessons | Exercises |
 | ------------------------------ | ------- | --------- |
@@ -237,23 +244,19 @@ Published today: **11 tracks, 92 lessons, 76 exercises, 28,345 words, 195 static
 | 7 Stdlib & Tooling             | 8       | 5         |
 | 8 Concurrency & Async          | 7       | 1         |
 | 9 Data with NumPy & Pandas     | 8       | 2         |
-| 10 Web & APIs                  | 8       | 0         |
+| 10 Web & APIs                  | 8       | 8         |
 | 11 Capstone Projects           | 8       | 0         |
 
-Exercises for tracks 6–9 came from the Exercism importer; tracks 10 and 11 have
-no upstream equivalents, so their exercises are authored by hand next.
+Exercises for tracks 6–9 came from the Exercism importer. Track 10's eight
+exercises are hand-written to run without a web framework: they cover the logic
+FastAPI would otherwise hide. Track 11 has no exercises yet.
 
 Maintenance commands used while writing content:
 
 ```bash
 node scripts/content/renumber.mjs            # lesson and exercise ordering
-node scripts/content/audit-entry-points.mjs   # imported exercise sanity
+node scripts/content/audit-entry-points.mjs  # imported exercise sanity
 node scripts/import/promote-staged.mjs       # publish staged exercises
-```
-
-```bash
-node scripts/content/renumber.mjs        # fix exercise ordering after any edit
-node scripts/import/promote-staged.mjs   # publish staged exercises for tracks that have lessons
 ```
 
 ### Importing from upstream sources

@@ -1,0 +1,32 @@
+---
+title: "CRUD Endpoints"
+track: web
+order: 3
+summary: "Route a method and path to a handler, with 404 and 405 responses."
+xp: 25
+difficulty: medium
+functionName: "dispatch"
+sources:
+  - title: "RFC 9110 — HTTP Semantics"
+    author: "IETF"
+    url: "https://www.rfc-editor.org/rfc/rfc9110.html"
+    license: "IETF Trust Legal Provisions"
+    licenseUrl: "https://www.rfc-editor.org/copyright/"
+  - title: "MDN Web Docs — HTTP response status codes"
+    author: "MDN contributors"
+    url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status"
+    license: "CC BY-SA 2.5"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.5/"
+---
+
+A router is a lookup table: a pair of method and path selects a handler. When the
+path exists but the method does not, the answer is `405`, not `404`.
+
+Implement `dispatch(routes, method, path)`. `routes` maps `(method, path)` tuples
+to zero-argument callables. Return the handler's `(status, body)` tuple when the
+pair exists. Otherwise:
+
+- path registered under another method → `(405, "")`
+- path unknown → `(404, "")`
+
+Matching is exact and case-sensitive.

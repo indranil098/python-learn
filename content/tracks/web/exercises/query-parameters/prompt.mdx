@@ -1,0 +1,36 @@
+---
+title: "Query Parameters"
+track: web
+order: 1
+summary: "Decode a URL query string into the parameters a handler would receive."
+xp: 25
+difficulty: easy
+functionName: "parse_query"
+sources:
+  - title: "Python documentation — urllib.parse"
+    author: "Python Software Foundation"
+    url: "https://docs.python.org/3/library/urllib.parse.html"
+    license: "PSF License"
+    licenseUrl: "https://docs.python.org/3/license.html"
+  - title: "RFC 3986 — Uniform Resource Identifier"
+    author: "IETF"
+    url: "https://www.rfc-editor.org/rfc/rfc3986.html"
+    license: "IETF Trust Legal Provisions"
+    licenseUrl: "https://www.rfc-editor.org/copyright/"
+---
+
+Everything after the `?` in a URL is the query string. Servers decode it into a
+mapping before a handler sees it.
+
+Implement `parse_query(query)`, which takes the part after `?` (never the `?`
+itself) and returns `dict[str, list[str]]`.
+
+- `+` means a space, and `%XX` sequences are decoded.
+- A repeated key collects every value in the order they appear.
+- A bare key with no `=` maps to one empty string.
+- An empty string maps to an empty dictionary.
+
+```python
+parse_query("q=hello+world&tag=a&tag=b")
+# {"q": ["hello world"], "tag": ["a", "b"]}
+```

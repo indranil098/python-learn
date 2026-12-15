@@ -5,6 +5,32 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Eight hand-written web exercises — query parsing, payload validation, routing,
+  parameterised SQL, transactions, bearer auth, sliding-window rate limiting and
+  retries — all runnable in the browser without a web framework.
+- Site-wide search over lessons, exercises and headings, opened from the header,
+  `/`, or `Ctrl/Cmd+K`.
+- `npm run content:check`, which executes every exercise suite against its
+  starter during `check` and `build`.
+
+### Fixed
+
+- Exercise tests could not see the learner's functions, so every suite failed
+  with `NameError`. Tests now share the solution namespace.
+- `ledger` and `markdown` shipped complete solutions as starters and truncated
+  prompts; both now start from a stub with full instructions.
+- Code blocks importing packages the browser runtime lacks (FastAPI, pandas,
+  requests and others) no longer show a Run button that always fails.
+
+### Changed
+
+- README, CONTRIBUTING, ROADMAP and credits corrected: clone directory, exercise
+  counts, lesson numbering, sources and a duplicated maintenance block.
+
 ## [0.1.0] - 2026-09-24
 
 ### Added

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ProgressChip } from "@/components/progress/progress-chip";
+import { SearchDialog } from "@/components/search-dialog";
 
 const navItems = [
   { href: "/learn", label: "Learn" },
@@ -27,6 +28,7 @@ export function SiteHeader() {
 
         <nav aria-label="Primary" className="flex items-center gap-5 sm:gap-7">
           <ProgressChip />
+          <SearchDialog />
           {navItems.map((item) => (
             <Link
               key={item.href}

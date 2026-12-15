@@ -1,0 +1,36 @@
+---
+title: "SQL Basics"
+track: web
+order: 4
+summary: "Build a parameterised INSERT statement from a table name and a row."
+xp: 25
+difficulty: medium
+functionName: "insert_sql"
+sources:
+  - title: "Python documentation — sqlite3"
+    author: "Python Software Foundation"
+    url: "https://docs.python.org/3/library/sqlite3.html"
+    license: "PSF License"
+    licenseUrl: "https://docs.python.org/3/license.html"
+  - title: "OWASP Cheat Sheet Series — SQL Injection Prevention"
+    author: "OWASP Foundation"
+    url: "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+    license: "CC BY-SA 4.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+---
+
+Values never belong in SQL text. A driver takes them as separate parameters, so a
+value such as `"'; DROP TABLE users; --"` stays data.
+
+Implement `insert_sql(table, row)`, returning `(sql, params)`:
+
+- Columns follow the order of `row`.
+- Placeholders are `?`, one per column, comma-separated.
+- `params` is the tuple of values in the same order.
+- `table` and every column must match `[A-Za-z_][A-Za-z0-9_]*`; otherwise raise
+  `ValueError`. An empty row raises `ValueError` too.
+
+```python
+insert_sql("users", {"name": "Ada", "age": 36})
+# ("INSERT INTO users (name, age) VALUES (?, ?)", ("Ada", 36))
+```

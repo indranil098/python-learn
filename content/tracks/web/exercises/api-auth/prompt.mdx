@@ -1,0 +1,32 @@
+---
+title: "API Auth"
+track: web
+order: 6
+summary: "Read a bearer token from an Authorization header and answer 200 or 401."
+xp: 25
+difficulty: medium
+functionName: "bearer_status"
+sources:
+  - title: "RFC 6750 — The OAuth 2.0 Authorization Framework: Bearer Token Usage"
+    author: "IETF"
+    url: "https://www.rfc-editor.org/rfc/rfc6750.html"
+    license: "IETF Trust Legal Provisions"
+    licenseUrl: "https://www.rfc-editor.org/copyright/"
+  - title: "OWASP Cheat Sheet Series — Authentication"
+    author: "OWASP Foundation"
+    url: "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+    license: "CC BY-SA 4.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+---
+
+A protected endpoint reads `Authorization: Bearer <token>` and either serves the
+request or answers `401`.
+
+Implement `bearer_status(header, expected)`, returning `200` when the header holds
+the expected token and `401` otherwise.
+
+- The header may be `None`, empty, or a different scheme such as `Basic`.
+- The scheme is case-insensitive; the token is not.
+- The header is a scheme and a token separated by whitespace.
+
+Return only the status code.
