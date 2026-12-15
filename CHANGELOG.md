@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `/`, or `Ctrl/Cmd+K`.
 - `npm run content:check`, which executes every exercise suite against its
   starter during `check` and `build`.
+- `npm run deploy:pages`, a one-command production deploy to Cloudflare Pages
+  that bakes the canonical URL into the sitemap and metadata.
 - A reference solution for all 84 exercises under
   `scripts/content/references/`; `content:check` now also requires each one to
   pass its own suite, so tests that reject a correct answer fail the build.

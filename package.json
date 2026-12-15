@@ -38,6 +38,7 @@
     "build": "next build",
     "start": "node scripts/preview.mjs",
     "preview": "node scripts/preview.mjs",
+    "deploy:pages": "node scripts/deploy-pages.mjs",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "typegen": "next typegen",

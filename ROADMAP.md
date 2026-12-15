@@ -180,7 +180,7 @@ leaderboard and profile run client-side against `localStorage`.
 Stack: Next.js 16 (App Router, Turbopack), TypeScript strict, Tailwind v4
 
 - Static export via `output: "export"`, Pyodide 314.0.7, Shiki, MDX, Vitest,
-  GitHub Actions, Vercel.
+  GitHub Actions, Cloudflare Pages.
 - Reserved for a future accounts release: Drizzle ORM, Neon Postgres, Auth.js v5.
 
 ---
@@ -228,7 +228,7 @@ license with attribution; respect non-commercial terms in full; never monetise.
 | 7     | Ink-path curriculum map                                                   | **Done**    |
 | 8     | Content: all eleven tracks have lessons                                   | **Done**    |
 | 9     | Accessibility, SEO, sitemap, health check, error boundaries               | **Done**    |
-| 10a   | Deploy static site to Vercel, connect GitHub auto-deploy                  | **Done**    |
+| 10a   | Deploy static site to Cloudflare Pages (`npm run deploy:pages`)           | **Done**    |
 | 10b   | Connect Neon, enable accounts, server-verified XP                         | **Planned** |
 
 Published today: **11 tracks, 92 lessons, 84 exercises, 28,345 words, 203 static pages.**

@@ -9,7 +9,7 @@
 [![Content license: CC BY-NC-SA 4.0](https://img.shields.io/badge/content%20license-CC%20BY--NC--SA%204.0-0a0a0a?style=flat-square)](CONTENT-LICENSE.md)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)](https://nextjs.org)
 [![Python](https://img.shields.io/badge/Python-3.14%20in%20the%20browser-0a0a0a?style=flat-square)](https://pyodide.org)
-[![Live demo](https://img.shields.io/badge/live-demo-0a0a0a?style=flat-square)](https://ink-python.vercel.app)
+[![Live demo](https://img.shields.io/badge/live-demo-0a0a0a?style=flat-square)](https://ink-python.pages.dev)
 
 Eleven tracks. Ninety-two lessons. Eighty-four exercises. Every code sample runs
 with a real CPython runtime—no install, no account, no backend.
@@ -108,9 +108,15 @@ npm run build     # writes out/
 npm start         # serves out/ locally on :3000
 ```
 
-Copy `out/` to any static host—Vercel, Netlify, Cloudflare Pages, GitHub Pages,
-S3 or Nginx. The only runtime download is the pinned Pyodide CDN bundle, which
-the browser caches.
+Copy `out/` to any static host—Cloudflare Pages, Netlify, GitHub Pages, S3 or
+Nginx. The only runtime download is the pinned Pyodide CDN bundle, which the
+browser caches.
+
+Production is [ink-python.pages.dev](https://ink-python.pages.dev) on Cloudflare
+Pages. `npm run deploy:pages` builds with the production URL baked in and
+uploads `out/`; it needs a logged-in `wrangler` (`npx wrangler login`). Build
+without `NEXT_PUBLIC_SITE_URL` and the sitemap and metadata fall back to
+`localhost:3000`, so use that script for production.
 
 ### Environment variables
 
