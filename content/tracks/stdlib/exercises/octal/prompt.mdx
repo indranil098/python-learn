@@ -2,7 +2,7 @@
 title: "Octal"
 track: stdlib
 order: 3
-summary: "Convert an octal number, represented as a string (e.g. '1735263'), to its decimal equivalent using first principles (i.e. no, you may not use built-in or external libr…"
+summary: "Convert an octal string to decimal without built-in parsers."
 xp: 25
 difficulty: medium
 functionName: "parse_octal"
@@ -14,7 +14,17 @@ sources:
     licenseUrl: "https://opensource.org/license/mit"
 ---
 
-Convert an octal number, represented as a string (e.g. '1735263'), to its decimal equivalent using first principles (i.e. no, you may not use built-in or external libr…
+Convert an octal number, represented as a string (e.g. `"1735263"`), to its decimal equivalent using first principles (i.e. no, you may not use built-in or external libraries to convert the number — you have to build it yourself).
+
+`parse_octal(digits)` returns the decimal value of the string. The only valid digits are `0`–`7`. If the string contains `8`, `9`, a letter or any other character, raise `ValueError` with a meaningful message.
+
+For example:
+
+```text
+parse_octal("10") == 8
+parse_octal("2047") == 1063
+parse_octal("011") == 9
+```
 
 <Callout kind="note" title="Adapted from Exercism">
   This exercise was adapted from the Exercism Python track, released under the

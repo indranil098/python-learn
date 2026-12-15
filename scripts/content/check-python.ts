@@ -7,6 +7,13 @@ import { pythonHarness } from "../../src/lib/pyodide/harness";
 
 const exercises = readAllExercises();
 
+// A reference solution proves the suite accepts a correct answer, not just
+// that it rejects the starter. See scripts/content/references/.
+const referenceDirectory = path.join(
+  process.cwd(),
+  "scripts/content/references",
+);
+
 const runner = `
 ${pythonHarness}
 import ast
@@ -15,6 +22,7 @@ import sys
 
 data = json.load(open(sys.argv[1], encoding="utf-8"))
 problems = []
+verified = 0
 
 for exercise in data["exercises"]:
     try:
@@ -34,8 +42,29 @@ for exercise in data["exercises"]:
     elif all(test["passed"] for test in result["tests"]):
         problems.append(f'{exercise["id"]}: starter already passes every test')
 
-print(json.dumps({"problems": problems, "exercises": len(data["exercises"])}))
+    if exercise["reference"] is None:
+        problems.append(f'{exercise["id"]}: no reference solution in scripts/content/references')
+        continue
+
+    reference = json.loads(_ink_run_tests(exercise["reference"], exercise["tests"]))
+
+    if reference["status"] != "ok":
+        detail = reference["error"].strip().splitlines()[-1]
+        problems.append(f'{exercise["id"]}: reference raises: {detail}')
+    else:
+        failed = [test for test in reference["tests"] if not test["passed"]]
+        if failed:
+            problems.append(f'{exercise["id"]}: reference fails {len(failed)} test(s), first: {failed[0]["name"]}: {failed[0]["message"]}')
+        else:
+            verified += 1
+
+print(json.dumps({"problems": problems, "exercises": len(data["exercises"]), "verified": verified}))
 `;
+
+function readReference(track: string, slug: string): string | null {
+  const file = path.join(referenceDirectory, track, `${slug}.py`);
+  return fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null;
+}
 
 const pythonCandidates = process.env.INK_PYTHON
   ? [process.env.INK_PYTHON]
@@ -55,6 +84,7 @@ fs.writeFileSync(
       id: `${exercise.track}/${exercise.slug}`,
       starter: exercise.starter,
       tests: exercise.tests,
+      reference: readReference(exercise.track, exercise.slug),
     })),
   }),
   "utf8",
@@ -97,6 +127,7 @@ if (output === undefined) {
 const report = JSON.parse(output) as {
   problems: string[];
   exercises: number;
+  verified: number;
 };
 
 if (report.problems.length > 0) {
@@ -107,4 +138,6 @@ if (report.problems.length > 0) {
   process.exit(1);
 }
 
-console.log(`Exercise suites OK: ${report.exercises}.`);
+console.log(
+  `Exercise suites OK: ${report.exercises} (${report.verified} reference solutions verified).`,
+);

@@ -16,6 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `/`, or `Ctrl/Cmd+K`.
 - `npm run content:check`, which executes every exercise suite against its
   starter during `check` and `build`.
+- A reference solution for all 84 exercises under
+  `scripts/content/references/`; `content:check` now also requires each one to
+  pass its own suite, so tests that reject a correct answer fail the build.
 
 ### Fixed
 
@@ -25,6 +28,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   prompts; both now start from a stub with full instructions.
 - Code blocks importing packages the browser runtime lacks (FastAPI, pandas,
   requests and others) no longer show a Run button that always fails.
+- Five more prompts were cut off mid-sentence: `diamond`, `minesweeper`,
+  `hexadecimal`, `octal` and `strain`.
+- `count-vowels` asserted two vowels in a string that contains one.
 
 ### Changed
 

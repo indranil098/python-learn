@@ -2,7 +2,7 @@
 title: "Strain"
 track: stdlib
 order: 4
-summary: "Implement the keep and discard operation on collections. Given a collection and a predicate on the collection's elements, keep returns a new collection containing thos…"
+summary: "Implement keep and discard on a collection without using filter()."
 xp: 25
 difficulty: medium
 functionName: "keep"
@@ -14,7 +14,18 @@ sources:
     licenseUrl: "https://opensource.org/license/mit"
 ---
 
-Implement the keep and discard operation on collections. Given a collection and a predicate on the collection's elements, keep returns a new collection containing thos…
+Implement the keep and discard operation on collections. Given a collection and a predicate on the collection's elements, `keep` returns a new collection containing those elements where the predicate is true, while `discard` returns a new collection containing those elements where the predicate is false.
+
+Do it without using the built-in `filter()` — the point is to see how a filter is built.
+
+For example:
+
+```text
+keep([1, 2, 3, 4], lambda x: x % 2 == 0) == [2, 4]
+discard([1, 2, 3, 4], lambda x: x % 2 == 0) == [1, 3]
+```
+
+Neither function should modify the input, and both should work with any iterable and any predicate that returns a truthy value.
 
 <Callout kind="note" title="Adapted from Exercism">
   This exercise was adapted from the Exercism Python track, released under the

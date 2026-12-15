@@ -2,7 +2,7 @@
 title: "Minesweeper"
 track: oop
 order: 6
-summary: "Your task is to add the mine counts to empty squares in a completed Minesweeper board. The board itself is a rectangle composed of squares that are either empty (' ') …"
+summary: "Count the adjacent mines on a rectangular board and return the annotated board."
 xp: 25
 difficulty: medium
 functionName: "annotate"
@@ -14,7 +14,17 @@ sources:
     licenseUrl: "https://opensource.org/license/mit"
 ---
 
-Your task is to add the mine counts to empty squares in a completed Minesweeper board. The board itself is a rectangle composed of squares that are either empty (' ') …
+Your task is to add the mine counts to empty squares in a completed Minesweeper board. The board itself is a rectangle composed of squares that are either empty (`' '`) or contain a mine (`'*'`).
+
+`annotate(minefield)` takes the board as a list of strings, one string per row, and returns a new board of the same shape where every empty square is replaced by the number of mines adjacent to it — horizontally, vertically or diagonally. An empty square with no adjacent mines stays empty, and mines stay as `'*'`.
+
+For example:
+
+```text
+annotate(["   ", " * ", "   "]) == ["111", "1*1", "111"]
+```
+
+A board is invalid if its rows have different lengths or if it contains any character other than `' '` or `'*'`. In that case raise `ValueError("The board is invalid with current input.")`.
 
 <Callout kind="note" title="Adapted from Exercism">
   This exercise was adapted from the Exercism Python track, released under the

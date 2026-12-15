@@ -49,6 +49,12 @@ Lessons live in `content/tracks/<track>/lessons/*.mdx`. Exercises live in
 - `tests.py` — a self-contained test suite with `def test_` functions or test
   classes that reference the declared entry point.
 
+Each exercise also needs a reference solution at
+`scripts/content/references/<track>/<slug>.py`. `npm run content:check` runs it
+through the same harness as the browser and fails if it does not pass every
+test, so a suite that rejects a correct answer cannot ship. Reference solutions
+are never bundled into the site.
+
 Frontmatter is validated by Zod. Every lesson and exercise needs at least one
 source with `title`, `author`, `url`, `license` and `licenseUrl`.
 

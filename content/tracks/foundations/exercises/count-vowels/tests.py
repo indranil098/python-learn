@@ -7,7 +7,7 @@ def test_ignores_case():
 
 
 def test_ignores_non_letters():
-    assert count_vowels("h3llo, w0rld!") == 2
+    assert count_vowels("h3llo, w0rld!") == 1
 
 
 def test_empty_string():

@@ -2,7 +2,7 @@
 title: "Diamond"
 track: debugging
 order: 2
-summary: "The diamond kata takes as its input a letter, and outputs it in a diamond shape. Given a letter, it prints a diamond starting with 'A', with the supplied letter at the…"
+summary: "Draw a diamond of letters from 'A' up to the given letter and back down."
 xp: 25
 difficulty: medium
 functionName: "rows"
@@ -14,7 +14,22 @@ sources:
     licenseUrl: "https://opensource.org/license/mit"
 ---
 
-The diamond kata takes as its input a letter, and outputs it in a diamond shape. Given a letter, it prints a diamond starting with 'A', with the supplied letter at the…
+The diamond kata takes as its input a letter, and outputs it in a diamond shape. Given a letter, it prints a diamond starting with 'A', with the supplied letter at the widest point.
+
+Write `rows(letter)` that returns the diamond as a list of strings, one string per row. Every row has the same width, so the diamond is a rectangle of spaces with the letters placed symmetrically:
+
+- The first row and the last row each contain a single `A`.
+- Every row in between contains exactly two copies of the same letter.
+- Rows are padded on both sides so that all of them are the same length.
+- The diamond is symmetric horizontally and vertically.
+
+For example, `rows("C")` returns:
+
+```text
+["  A  ", " B B ", "C   C", " B B ", "  A  "]
+```
+
+The letter is always an uppercase letter from `A` to `Z`.
 
 <Callout kind="note" title="Adapted from Exercism">
   This exercise was adapted from the Exercism Python track, released under the
